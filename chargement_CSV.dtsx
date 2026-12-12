@@ -1,0 +1,885 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/13/2026 1:09:40 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="NARIMANE"
+  DTS:CreatorName="NARIMANE\narim"
+  DTS:DTSID="{70D1268E-9033-474D-B065-31903AB0B71B}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="chargement_CSV"
+  DTS:PackageType="5"
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{27E6037A-17C3-49B7-BCA8-D5CE32F8FCE8}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_Enquetes]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{D5CAC0A8-8AB9-4B0E-9B9E-CE4D63861004}"
+      DTS:ObjectName="CM_Enquetes">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\narim\Desktop\NARIMANE\5eme_annee_Reseaux\BI\Projet\enquetes_satisfaction_externes.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="﻿Ref_Enquete"
+              DTS:DTSID="{198C6F8C-4EEB-4B89-8C19-D4776E928F56}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ref_Ticket"
+              DTS:DTSID="{14953997-D7D3-4484-B942-936DE4778493}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Date_Enquete"
+              DTS:DTSID="{0AE9C70F-ECBA-4334-961D-E4D8CBE25DDB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Canal"
+              DTS:DTSID="{473049D8-57A9-428F-841B-327074F9EE83}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Note_Satisfaction"
+              DTS:DTSID="{2E8EF3BE-8978-4C5F-8C6C-885F6E499924}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Delai_Rappel_Min"
+              DTS:DTSID="{71245252-D674-4E45-AFF3-61B4A9462574}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Commentaire"
+              DTS:DTSID="{D68AABEA-1EC2-4B12-AEB4-CC8C2F1CDFBE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Statut_Enquete"
+              DTS:DTSID="{6C7A8A77-B567-40F0-AF8E-F1E67E35B3C8}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Fichier vers staging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{FBA97FFD-B8AE-4455-B53A-AAF6AC01B251}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Fichier vers staging"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Fichier vers staging\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[stg_Enquetes_Satisfaction]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Fichier vers staging\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{57DE23B9-E47D-4B6F-8244-9127BE1AA7F1}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.Incidents_ODS]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Ref_Ticket]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Ref_Ticket"
+                      externalMetadataColumnId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Ticket]"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Ref_Ticket]" />
+                    <inputColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Date_Enquete]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Date_Enquete"
+                      externalMetadataColumnId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Enquete]"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Date_Enquete]" />
+                    <inputColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Canal]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Canal"
+                      externalMetadataColumnId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Canal]"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Canal]" />
+                    <inputColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Note_Satisfaction]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Note_Satisfaction"
+                      externalMetadataColumnId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Note_Satisfaction]"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Note_Satisfaction]" />
+                    <inputColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Delai_Rappel_Min]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Delai_Rappel_Min"
+                      externalMetadataColumnId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Delai_Rappel_Min]"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Delai_Rappel_Min]" />
+                    <inputColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Commentaire]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Commentaire"
+                      externalMetadataColumnId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Commentaire]"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Commentaire]" />
+                    <inputColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Statut_Enquete]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Statut_Enquete"
+                      externalMetadataColumnId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Statut_Enquete]"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Statut_Enquete]" />
+                    <inputColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[NomFichier]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="NomFichier"
+                      externalMetadataColumnId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomFichier]"
+                      lineageId="Package\Fichier vers staging\NomFichier.Outputs[Sortie de colonne dérivée].Columns[NomFichier]" />
+                    <inputColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[﻿Ref_Enquete]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="﻿Ref_Enquete"
+                      externalMetadataColumnId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Enquete]"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[﻿Ref_Enquete]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[IDLigne]"
+                      dataType="i4"
+                      name="IDLigne" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Enquete]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ref_Enquete" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Ticket]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ref_Ticket" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Enquete]"
+                      dataType="wstr"
+                      length="50"
+                      name="Date_Enquete" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Canal]"
+                      dataType="wstr"
+                      length="50"
+                      name="Canal" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Note_Satisfaction]"
+                      dataType="wstr"
+                      length="50"
+                      name="Note_Satisfaction" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Delai_Rappel_Min]"
+                      dataType="wstr"
+                      length="50"
+                      name="Delai_Rappel_Min" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Commentaire]"
+                      dataType="wstr"
+                      length="200"
+                      name="Commentaire" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[Statut_Enquete]"
+                      dataType="wstr"
+                      length="50"
+                      name="Statut_Enquete" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[NomFichier]"
+                      dataType="wstr"
+                      length="260"
+                      name="NomFichier" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DateChargement]"
+                      dataType="dbTimeStamp2"
+                      name="DateChargement" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Fichier vers staging\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Fichier vers staging\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Fichier vers staging\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Fichier vers staging\NomFichier"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="NomFichier"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Fichier vers staging\NomFichier.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Fichier vers staging\NomFichier.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\Fichier vers staging\NomFichier.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fichier vers staging\NomFichier.Outputs[Sortie de colonne dérivée].Columns[NomFichier]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="30"
+                      lineageId="Package\Fichier vers staging\NomFichier.Outputs[Sortie de colonne dérivée].Columns[NomFichier]"
+                      name="NomFichier"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">"enquetes_satisfaction_externes"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"enquetes_satisfaction_externes"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Fichier vers staging\NomFichier.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\Fichier vers staging\NomFichier.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fichier vers staging\NomFichier.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Fichier vers staging\NomFichier.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Fichier vers staging\NomFichier.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Fichier vers staging\NomFichier.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Fichier vers staging\Source du fichier plat"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Source du fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source du fichier plat"
+              localeId="1036"
+              name="Source du fichier plat"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les colonnes dont la longueur est zéro sont traitées comme des valeurs NULL."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom d'une colonne de sortie contenant le nom du fichier. Si aucun nom n'est spécifié, aucune colonne de sortie contenant le nom du fichier ne sera générée."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Fichier vers staging\Source du fichier plat.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Enquetes]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Enquetes]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat]"
+                  name="Sortie de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[﻿Ref_Enquete]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[﻿Ref_Enquete]"
+                      length="50"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[﻿Ref_Enquete]"
+                      name="﻿Ref_Enquete"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Ref_Ticket]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Ref_Ticket]"
+                      length="50"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Ref_Ticket]"
+                      name="Ref_Ticket"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Date_Enquete]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Date_Enquete]"
+                      length="50"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Date_Enquete]"
+                      name="Date_Enquete"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Canal]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Canal]"
+                      length="50"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Canal]"
+                      name="Canal"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Note_Satisfaction]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Note_Satisfaction]"
+                      length="50"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Note_Satisfaction]"
+                      name="Note_Satisfaction"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Delai_Rappel_Min]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Delai_Rappel_Min]"
+                      length="50"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Delai_Rappel_Min]"
+                      name="Delai_Rappel_Min"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Commentaire]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Commentaire]"
+                      length="200"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Commentaire]"
+                      name="Commentaire"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Statut_Enquete]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Statut_Enquete]"
+                      length="50"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Statut_Enquete]"
+                      name="Statut_Enquete"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[﻿Ref_Enquete]"
+                      dataType="wstr"
+                      length="50"
+                      name="﻿Ref_Enquete" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Ref_Ticket]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ref_Ticket" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Date_Enquete]"
+                      dataType="wstr"
+                      length="50"
+                      name="Date_Enquete" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Canal]"
+                      dataType="wstr"
+                      length="50"
+                      name="Canal" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Note_Satisfaction]"
+                      dataType="wstr"
+                      length="50"
+                      name="Note_Satisfaction" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Delai_Rappel_Min]"
+                      dataType="wstr"
+                      length="50"
+                      name="Delai_Rappel_Min" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Commentaire]"
+                      dataType="wstr"
+                      length="200"
+                      name="Commentaire" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[Statut_Enquete]"
+                      dataType="wstr"
+                      length="50"
+                      name="Statut_Enquete" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Colonne de sortie d'erreur de source de fichier plat"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      name="Colonne de sortie d'erreur de source de fichier plat" />
+                    <outputColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Fichier vers staging.Paths[Sortie de colonne dérivée]"
+              endId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de colonne dérivée"
+              startId="Package\Fichier vers staging\NomFichier.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\Fichier vers staging.Paths[Sortie de source de fichier plat]"
+              endId="Package\Fichier vers staging\NomFichier.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de source de fichier plat"
+              startId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Tâche d'exécution de requêtes SQL"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{459ED5C5-F8DA-4F27-B688-1E2BD2F4609A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tâche d'exécution de requêtes SQL"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{57DE23B9-E47D-4B6F-8244-9127BE1AA7F1}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.stg_Enquetes_Satisfaction;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{036C754E-A96E-4ED2-AC46-C9DB2FAEC9F9}"
+      DTS:From="Package\Tâche d'exécution de requêtes SQL"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\Fichier vers staging" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="170.666666666667,42.6666666666667"
+          Id="Package\Fichier vers staging"
+          TopLeft="126.749994579703,141.349993522167" />
+        <NodeLayout
+          Size="245.333333333334,42.6666666666667"
+          Id="Package\Tâche d'exécution de requêtes SQL"
+          TopLeft="186.874991646037,27.9499986672402" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="309.541658312703,70.6166653339069">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-97.4583303996674,70.7333281882606"
+              Start="0,0"
+              End="-97.4583303996674,63.2333281882606">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.3666640941303" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.3666640941303"
+                    Point2="0,35.3666640941303"
+                    Point3="-4,35.3666640941303" />
+                  <mssgle:LineSegment
+                    End="-93.4583303996674,35.3666640941303" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-93.4583303996674,35.3666640941303"
+                    Point2="-97.4583303996674,35.3666640941303"
+                    Point3="-97.4583303996674,39.3666640941303" />
+                  <mssgle:LineSegment
+                    End="-97.4583303996674,63.2333281882606" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Fichier vers staging">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="180,42.6666666666667"
+          Id="Package\Fichier vers staging\Source du fichier plat"
+          TopLeft="184.999991729856,51.3499975514413" />
+        <NodeLayout
+          Size="132,42.6666666666667"
+          Id="Package\Fichier vers staging\NomFichier"
+          TopLeft="208.749990668148,164.449992158413" />
+        <EdgeLayout
+          Id="Package\Fichier vers staging.Paths[Sortie de source de fichier plat]"
+          TopLeft="274.874991199002,94.0166642181079">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,70.4333279403053"
+              Start="0,0"
+              End="0,62.9333279403053">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,62.9333279403053" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\Fichier vers staging\Destination OLE DB"
+          TopLeft="238.124989354983,268.449987199307" />
+        <EdgeLayout
+          Id="Package\Fichier vers staging.Paths[Sortie de colonne dérivée]"
+          TopLeft="274.749990668148,207.11665882508">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="49.3749986868352,61.3333283742271"
+              Start="0,0"
+              End="49.3749986868352,53.8333283742271">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.6666641871136" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26.6666641871136"
+                    Point2="0,30.6666641871136"
+                    Point3="4,30.6666641871136" />
+                  <mssgle:LineSegment
+                    End="45.3749986868352,30.6666641871136" />
+                  <mssgle:CubicBezierSegment
+                    Point1="45.3749986868352,30.6666641871136"
+                    Point2="49.3749986868352,30.6666641871136"
+                    Point3="49.3749986868352,34.6666641871136" />
+                  <mssgle:LineSegment
+                    End="49.3749986868352,53.8333283742271" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Fichier vers staging\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
