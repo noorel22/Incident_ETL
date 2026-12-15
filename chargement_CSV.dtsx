@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="chargement_CSV"
   DTS:PackageType="5"
-  DTS:VersionBuild="32"
-  DTS:VersionGUID="{D3A2DCDC-C7ED-496F-B28D-F98012E77F5C}">
+  DTS:VersionBuild="39"
+  DTS:VersionGUID="{B0321CDA-E6BA-4E2C-AD88-47BA07C6D02E}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -30,7 +30,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="C:\Users\narim\Desktop\NARIMANE\5eme_annee_Reseaux\BI\Projet\enquetes_satisfaction_externes.csv">
+          DTS:ConnectionString="D:\Disque\1 Cours\5ème\BI\Projet\enquetes_satisfaction_externes.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -39,7 +39,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="﻿Ref_Enquete"
-              DTS:DTSID="{198C6F8C-4EEB-4B89-8C19-D4776E928F56}"
+              DTS:DTSID="{8DD50C2B-3C69-4A08-9484-AF2ED28AF594}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Ref_Ticket"
-              DTS:DTSID="{14953997-D7D3-4484-B942-936DE4778493}"
+              DTS:DTSID="{C3C0B9D3-3EF5-438A-8E39-19EAF788E09B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -57,7 +57,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Date_Enquete"
-              DTS:DTSID="{0AE9C70F-ECBA-4334-961D-E4D8CBE25DDB}"
+              DTS:DTSID="{9F87CEDC-31A4-4D37-86B3-269E4BE5211D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -66,7 +66,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Canal"
-              DTS:DTSID="{473049D8-57A9-428F-841B-327074F9EE83}"
+              DTS:DTSID="{BF48EF8F-69B3-429B-A1D2-A6F8FAFFF396}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -75,7 +75,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Note_Satisfaction"
-              DTS:DTSID="{2E8EF3BE-8978-4C5F-8C6C-885F6E499924}"
+              DTS:DTSID="{E8AFDB81-52E2-41C3-8BAB-8A70A6DED22B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -84,7 +84,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Delai_Rappel_Min"
-              DTS:DTSID="{71245252-D674-4E45-AFF3-61B4A9462574}"
+              DTS:DTSID="{458C916C-EF8F-4E05-8624-91F59B7B73CC}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -93,7 +93,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Commentaire"
-              DTS:DTSID="{D68AABEA-1EC2-4B12-AEB4-CC8C2F1CDFBE}"
+              DTS:DTSID="{F6ED8D59-5E66-4EFE-ABA5-49613DB083EA}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -102,7 +102,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Statut_Enquete"
-              DTS:DTSID="{6C7A8A77-B567-40F0-AF8E-F1E67E35B3C8}"
+              DTS:DTSID="{1AFBE653-CB2F-4D11-9796-3389ABCD377E}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -312,6 +312,10 @@
                       dataType="wstr"
                       length="260"
                       name="NomFichier" />
+                    <externalMetadataColumn
+                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DateChargement]"
+                      dataType="dbTimeStamp2"
+                      name="DateChargement" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -445,27 +449,6 @@
                   refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat]"
                   name="Sortie de source de fichier plat">
                   <outputColumns>
-                    <outputColumn
-                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[﻿Ref_Enquete]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[﻿Ref_Enquete]"
-                      length="50"
-                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[﻿Ref_Enquete]"
-                      name="﻿Ref_Enquete"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
-                          name="FastParse">false</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indique si les données sont au format binaire."
-                          name="UseBinaryFormat">false</property>
-                      </properties>
-                    </outputColumn>
                     <outputColumn
                       refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Ref_Ticket]"
                       dataType="wstr"
@@ -601,6 +584,27 @@
                       length="50"
                       lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[Statut_Enquete]"
                       name="Statut_Enquete"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[﻿Ref_Enquete]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[﻿Ref_Enquete]"
+                      length="50"
+                      lineageId="Package\Fichier vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[﻿Ref_Enquete]"
+                      name="﻿Ref_Enquete"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
@@ -898,6 +902,10 @@
                       dataType="wstr"
                       length="260"
                       name="NomFichier" />
+                    <externalMetadataColumn
+                      refId="Package\Staging vers ODS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DateChargement]"
+                      dataType="dbTimeStamp2"
+                      name="DateChargement" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -3753,17 +3761,21 @@ where [refTable].[Ref_Ticket_Recherche] = ?</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="170.666666666667,42.6666666666667"
+          Size="170.4,42.4"
           Id="Package\Fichier vers staging"
           TopLeft="126.749994579703,141.349993522167" />
         <NodeLayout
-          Size="161.333333333334,42.6666666666667"
+          Size="161.6,42.4"
           Id="Package\Staging vers ODS"
           TopLeft="225.624989913777,284.699986424447" />
         <NodeLayout
-          Size="218.666666666667,42.6666666666667"
+          Size="218.4,42.4"
           Id="Package\Vider le staging des enquêtes"
           TopLeft="186.874991646037,27.9499986672402" />
+        <NodeLayout
+          Size="249.6,42.4"
+          Id="Package\Vider les enquêtes et les rejets ODS"
+          TopLeft="239.374989299104,211.249989926815" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte]"
           TopLeft="296.20832497937,70.6166653339069">
@@ -3798,10 +3810,6 @@ where [refTable].[Ref_Ticket_Recherche] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="249.333333333334,42.6666666666667"
-          Id="Package\Vider les enquêtes et les rejets ODS"
-          TopLeft="239.374989299104,211.249989926815" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 1]"
           TopLeft="212.083327913036,184.016660188834">
@@ -3877,73 +3885,77 @@ where [refTable].[Ref_Ticket_Recherche] = ?</property>
     design-time-name="Package\Fichier vers staging">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="180,42.6666666666667"
+          Size="180,42.4"
           Id="Package\Fichier vers staging\Source du fichier plat"
           TopLeft="184.999991729856,51.3499975514413" />
         <NodeLayout
-          Size="132,42.6666666666667"
+          Size="131.2,41.6"
           Id="Package\Fichier vers staging\NomFichier"
           TopLeft="208.749990668148,164.449992158413" />
         <NodeLayout
-          Size="172,42.6666666666667"
+          Size="172,42.4"
           Id="Package\Fichier vers staging\Destination OLE DB"
           TopLeft="238.124989354983,268.449987199307" />
         <EdgeLayout
           Id="Package\Fichier vers staging.Paths[Sortie de source de fichier plat]"
-          TopLeft="274.874991199002,94.0166642181079">
+          TopLeft="274.674991199002,93.7499975514413">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,70.4333279403053"
+              EndConnector="0,70.6999946069717"
               Start="0,0"
-              End="0,62.9333279403053">
+              End="0,63.1999946069717">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,62.9333279403053" />
+                    End="0,63.1999946069717" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Fichier vers staging.Paths[Sortie de colonne dérivée]"
-          TopLeft="274.749990668148,207.11665882508">
+          TopLeft="274.349990668148,206.049992158413">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="49.3749986868352,61.3333283742271"
+              EndConnector="49.774998686835,62.399995040894"
               Start="0,0"
-              End="49.3749986868352,53.8333283742271">
+              End="49.774998686835,54.899995040894">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,26.6666641871136" />
+                    End="0,27.199997520447" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,26.6666641871136"
-                    Point2="0,30.6666641871136"
-                    Point3="4,30.6666641871136" />
+                    Point1="0,27.199997520447"
+                    Point2="0,31.199997520447"
+                    Point3="4,31.199997520447" />
                   <mssgle:LineSegment
-                    End="45.3749986868352,30.6666641871136" />
+                    End="45.774998686835,31.199997520447" />
                   <mssgle:CubicBezierSegment
-                    Point1="45.3749986868352,30.6666641871136"
-                    Point2="49.3749986868352,30.6666641871136"
-                    Point3="49.3749986868352,34.6666641871136" />
+                    Point1="45.774998686835,31.199997520447"
+                    Point2="49.774998686835,31.199997520447"
+                    Point3="49.774998686835,35.199997520447" />
                   <mssgle:LineSegment
-                    End="49.3749986868352,53.8333283742271" />
+                    End="49.774998686835,54.899995040894" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -3968,51 +3980,51 @@ where [refTable].[Ref_Ticket_Recherche] = ?</property>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="176,42.6666666666667"
+          Size="176,42.4"
           Id="Package\Staging vers ODS\Recherche Doublons"
           TopLeft="268.888880875376,475.185174423236" />
         <NodeLayout
-          Size="182.666666666667,42.6666666666667"
+          Size="182.4,42.4"
           Id="Package\Staging vers ODS\Rejet - Ticket inconnu"
           TopLeft="593.333315650623,512.222206956811" />
         <NodeLayout
-          Size="92,42.6666666666667"
+          Size="92,42.4"
           Id="Package\Staging vers ODS\Tri"
           TopLeft="345.999989688397,164.999995082617" />
         <NodeLayout
-          Size="121.333333333334,42.6666666666667"
+          Size="121.6,42.4"
           Id="Package\Staging vers ODS\Unir tout"
           TopLeft="486.66665216287,568.518504975019" />
         <NodeLayout
-          Size="160,42.6666666666667"
+          Size="160,42.4"
           Id="Package\Staging vers ODS\Recherche Ticket"
           TopLeft="556.777761184507,424.111098471615" />
         <NodeLayout
-          Size="150.666666666667,42.6666666666667"
+          Size="150.4,42.4"
           Id="Package\Staging vers ODS\Source OLE DB"
           TopLeft="286.999991446734,70.9999978840352" />
         <NodeLayout
-          Size="126.666666666667,42.6666666666667"
+          Size="126.4,42.4"
           Id="Package\Staging vers ODS\ods_Rejet"
           TopLeft="657.777758174473,584.81479862222" />
         <NodeLayout
-          Size="157.333333333334,42.6666666666667"
+          Size="157.6,42.4"
           Id="Package\Staging vers ODS\Rejet - doublons"
           TopLeft="269.999991953373,567.407393897022" />
         <NodeLayout
-          Size="197.333333333334,42.6666666666667"
+          Size="197.6,42.4"
           Id="Package\Staging vers ODS\Préparation ods_Enquete"
           TopLeft="61.1111092898581,509.629617841156" />
         <NodeLayout
-          Size="114.666666666667,42.6666666666667"
+          Size="114.4,42.4"
           Id="Package\Staging vers ODS\Typage"
           TopLeft="466.999986082316,372.999988883734" />
         <NodeLayout
-          Size="172,42.6666666666667"
+          Size="172,42.4"
           Id="Package\Staging vers ODS\Destination OLE DB"
           TopLeft="103.33333025376,679.629612774761" />
         <NodeLayout
-          Size="144,42.6666666666667"
+          Size="144,42.4"
           Id="Package\Staging vers ODS\Normalisation"
           TopLeft="386.999988466502,270.999991923571" />
         <EdgeLayout

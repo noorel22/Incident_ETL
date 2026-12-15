@@ -7,6 +7,6 @@
     <DTS:ConnectionManager
       DTS:ConnectRetryCount="1"
       DTS:ConnectRetryInterval="5"
-      DTS:ConnectionString="Data Source=localhost;Initial Catalog=Incidents_ODS;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Use Encryption for Data=Optional;Trust Server Certificate=True;Application Name=SSIS-Incident_ETL-{57DE23B9-E47D-4B6F-8244-9127BE1AA7F1}localhost.Incidents_ODS;Auto Translate=False;" />
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=Incidents_ODS;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Incident_ETL-{57DE23B9-E47D-4B6F-8244-9127BE1AA7F1}localhost.Incidents_ODS;Use Encryption for Data=Optional;Trust Server Certificate=True;" />
   </DTS:ObjectData>
 </DTS:ConnectionManager>
