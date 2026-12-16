@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="22"
-  DTS:VersionGUID="{07EF9F62-BF0C-4EC1-B4D6-E7636E6B7EB0}">
+  DTS:VersionBuild="25"
+  DTS:VersionGUID="{B36B389B-5FB1-443B-9009-35C6A153F1A2}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -120,7 +120,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{009C3490-FF7A-4EDB-B0BC-DFA481C97EE7}"
-          SQLTask:SqlStatementSource="INSERT INTO Incidents_DW.dbo.Fait_Incident&#xA;    (ref_ticket, id_date_detection, id_date_cloture, id_site, id_categorie,&#xA;     id_equipement, id_gravite, id_etat, delai_resolution, nombre_incident)&#xA;SELECT t.ref_ticket,&#xA;       CONVERT(INT, CONVERT(CHAR(8), t.date_detection, 112)),&#xA;       CONVERT(INT, CONVERT(CHAR(8), t.date_cloture, 112)),&#xA;       ds.id_site,&#xA;       dc.id_categorie,&#xA;       de.id_equipement,&#xA;       dg.id_gravite,&#xA;       dt.id_etat,&#xA;       DATEDIFF(DAY, t.date_detection, t.date_cloture),&#xA;       1&#xA;FROM Incidents_ODS.dbo.ods_Ticket_Incident AS t&#xA;JOIN Incidents_ODS.dbo.ods_Equipement      AS e  ON e.id_equipement = t.id_equipement&#xA;JOIN Incidents_DW.dbo.Dim_Equipement AS de ON de.id_equipement_source = e.id_equipement&#xA;JOIN Incidents_DW.dbo.Dim_Site       AS ds ON ds.id_site_source       = e.id_site&#xA;JOIN Incidents_DW.dbo.Dim_Categorie  AS dc ON dc.id_categorie_source  = t.id_categorie&#xA;JOIN Incidents_DW.dbo.Dim_Gravite    AS dg ON dg.libelle_gravite      = t.gravite&#xA;JOIN Incidents_DW.dbo.Dim_Etat       AS dt ON dt.libelle_etat         = t.etat&#xA;WHERE NOT EXISTS (SELECT 1 FROM Incidents_DW.dbo.Fait_Incident AS f&#xA;                  WHERE f.ref_ticket = t.ref_ticket);&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="INSERT INTO Incidents_DW.dbo.Fait_Incident&#xA;    (ref_ticket, id_date_detection, id_date_cloture, id_site, id_categorie,&#xA;     id_equipement, id_gravite, id_etat, delai_resolution_min, nombre_incident)   -- 1. colonne renommée&#xA;SELECT t.ref_ticket,&#xA;       CONVERT(INT, CONVERT(CHAR(8), t.date_detection, 112)),&#xA;       CONVERT(INT, CONVERT(CHAR(8), t.date_cloture, 112)),&#xA;       ds.id_site,&#xA;       dc.id_categorie,&#xA;       de.id_equipement,&#xA;       dg.id_gravite,&#xA;       dt.id_etat,&#xA;       DATEDIFF(MINUTE, t.date_detection, t.date_cloture),                       -- 2. minutes au lieu de jours&#xA;       1&#xA;FROM Incidents_ODS.dbo.ods_Ticket_Incident AS t&#xA;JOIN Incidents_ODS.dbo.ods_Equipement      AS e  ON e.id_equipement = t.id_equipement&#xA;JOIN Incidents_DW.dbo.Dim_Equipement AS de ON de.id_equipement_source = e.id_equipement&#xA;JOIN Incidents_DW.dbo.Dim_Site       AS ds ON ds.id_site_source       = e.id_site&#xA;JOIN Incidents_DW.dbo.Dim_Categorie  AS dc ON dc.id_categorie_source  = t.id_categorie&#xA;JOIN Incidents_DW.dbo.Dim_Gravite    AS dg ON dg.libelle_gravite      = t.gravite&#xA;JOIN Incidents_DW.dbo.Dim_Etat       AS dt ON dt.libelle_etat         = t.etat&#xA;WHERE NOT EXISTS (SELECT 1 FROM Incidents_DW.dbo.Fait_Incident AS f&#xA;                  WHERE f.ref_ticket = t.ref_ticket);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -1106,9 +1106,9 @@ JOIN ods_Wilaya  AS W ON W.code_wilaya  = C.code_wilaya;</property>
                         N'Novembre', N'Décembre') AS nom_mois,
        CAST(YEAR(D) AS SMALLINT)  AS annee,
        YEAR(D) * 100 + MONTH(D)   AS mois_key
-FROM (SELECT date_detection AS D FROM ods_Ticket_Incident
+FROM (SELECT CAST(date_detection AS DATE) AS D FROM ods_Ticket_Incident
       UNION
-      SELECT date_cloture FROM ods_Ticket_Incident WHERE date_cloture IS NOT NULL
+      SELECT CAST(date_cloture AS DATE) FROM ods_Ticket_Incident WHERE date_cloture IS NOT NULL
       UNION
       SELECT Date_Enquete FROM ods_Enquete) AS T
 ORDER BY D;</property>
@@ -2452,23 +2452,39 @@ INNER JOIN dbo.ods_Equipement EQ
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="148,42"
+          Size="200,41.6"
+          Id="Package\Charger Dim_Equipement"
+          TopLeft="480,127.5" />
+        <NodeLayout
+          Size="163.2,41.6"
+          Id="Package\Charger Dim_Etat"
+          TopLeft="621.25,270" />
+        <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\Charger Dim_Gravite"
+          TopLeft="758.75,206.25" />
+        <NodeLayout
+          Size="180.8,41.6"
+          Id="Package\Charger Fait_Incident"
+          TopLeft="536.25,358.75" />
+        <NodeLayout
+          Size="148,41.6"
           Id="Package\Dim_Categorie"
           TopLeft="209.642857754109,283.911764459214" />
         <NodeLayout
-          Size="121,42"
+          Size="120.8,41.6"
           Id="Package\Dim_Site"
           TopLeft="38.2142858648178,255.897058600321" />
         <NodeLayout
-          Size="134,42"
+          Size="134.4,41.6"
           Id="Package\Dim_Temps"
           TopLeft="207.857143299616,188.117646893931" />
         <NodeLayout
-          Size="155,42"
+          Size="155.2,41.6"
           Id="Package\Fait_Satisfaction"
           TopLeft="319.821429079285,392.547058531951" />
         <NodeLayout
-          Size="122,42"
+          Size="121.6,41.6"
           Id="Package\Vider DW"
           TopLeft="83.5714287493303,64.2352940613423" />
         <EdgeLayout
@@ -2607,22 +2623,6 @@ INNER JOIN dbo.ods_Equipement EQ
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="200,42"
-          Id="Package\Charger Dim_Equipement"
-          TopLeft="480,127.5" />
-        <NodeLayout
-          Size="177,42"
-          Id="Package\Charger Dim_Gravite"
-          TopLeft="758.75,206.25" />
-        <NodeLayout
-          Size="163,42"
-          Id="Package\Charger Dim_Etat"
-          TopLeft="621.25,270" />
-        <NodeLayout
-          Size="181,42"
-          Id="Package\Charger Fait_Incident"
-          TopLeft="536.25,358.75" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Contrainte 4]"
           TopLeft="421.821429079285,392.547058531951">
@@ -2911,7 +2911,7 @@ INNER JOIN dbo.ods_Equipement EQ
     design-time-name="Package\Dim_Temps">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="149.6,41.6"
           Id="Package\Dim_Temps\Source OLE DB"
@@ -2951,9 +2951,7 @@ INNER JOIN dbo.ods_Equipement EQ
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
