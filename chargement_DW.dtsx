@@ -7,12 +7,12 @@
   DTS:CreatorName="DESKTOP-Q5VV6P4\CBS"
   DTS:DTSID="{F9D6C947-729E-44FA-BFBF-F29F9F6227A3}"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
   DTS:LocaleID="1036"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="25"
-  DTS:VersionGUID="{B36B389B-5FB1-443B-9009-35C6A153F1A2}">
+  DTS:VersionBuild="29"
+  DTS:VersionGUID="{4A70AE85-45D1-46D5-A2BC-44F7EC25F770}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -2356,6 +2356,57 @@ INNER JOIN dbo.ods_Equipement EQ
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:refId="Package\Log end"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{D559DD88-96EB-4130-AEC1-D92A82EBD0F4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log end"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{57DE23B9-E47D-4B6F-8244-9127BE1AA7F1}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Auto_End" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log start"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{7E3C5BD8-F1CD-4F8C-98DA-AB1FA32E668F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log start"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{57DE23B9-E47D-4B6F-8244-9127BE1AA7F1}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Auto_Start 'chargement_vers_DW'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log steps"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{39D4CA20-DCA7-4FD9-A3E8-E9D30CDEFE32}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log steps"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{57DE23B9-E47D-4B6F-8244-9127BE1AA7F1}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Auto_Log 'DW_DIM_TEMPS',         NULL,                                   'Incidents_DW.dbo.Dim_Temps';&#xA;EXEC etl.usp_Auto_Log 'DW_DIM_SITE',          'Incidents_ODS.dbo.ods_Site',           'Incidents_DW.dbo.Dim_Site';&#xA;EXEC etl.usp_Auto_Log 'DW_DIM_CATEGORIE',     'Incidents_ODS.dbo.ods_Categorie_Panne','Incidents_DW.dbo.Dim_Categorie';&#xA;EXEC etl.usp_Auto_Log 'DW_FAIT_SATISFACTION', 'Incidents_ODS.dbo.ods_Enquete',        'Incidents_DW.dbo.Fait_Satisfaction';&#xA;EXEC etl.usp_Auto_Log 'DW_DIM_EQUIPEMENT',    'Incidents_ODS.dbo.ods_Equipement',     'Incidents_DW.dbo.Dim_Equipement';&#xA;EXEC etl.usp_Auto_Log 'DW_DIM_GRAVITE',       NULL,                                   'Incidents_DW.dbo.Dim_Gravite';&#xA;EXEC etl.usp_Auto_Log 'DW_DIM_ETAT',          NULL,                                   'Incidents_DW.dbo.Dim_Etat';&#xA;EXEC etl.usp_Auto_Log 'DW_FAIT_INCIDENT',     'Incidents_ODS.dbo.ods_Ticket_Incident','Incidents_DW.dbo.Fait_Incident';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
       DTS:refId="Package\Vider DW"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Tâche d'exécution de requêtes SQL"
@@ -2374,6 +2425,30 @@ INNER JOIN dbo.ods_Equipement EQ
     </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{922E5E40-C614-4D09-BD09-AC955525974A}"
+      DTS:From="Package\Log start"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Vider DW" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{B19B9FD1-6945-4444-A155-DF12A2C2E9CE}"
+      DTS:From="Package\Charger Fait_Incident"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Log steps" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{D0EEF63B-782D-414D-B047-F7639BFC88AC}"
+      DTS:From="Package\Log steps"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Log end" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Contrainte]"
       DTS:CreationName=""
@@ -2440,51 +2515,51 @@ INNER JOIN dbo.ods_Equipement EQ
       DTS:To="Package\Charger Fait_Incident" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
-<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
-<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
-<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
 <Objects
   Version="8">
-  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
   <Package
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="200,41.6"
+          Size="200,41.5"
           Id="Package\Charger Dim_Equipement"
           TopLeft="480,127.5" />
         <NodeLayout
-          Size="163.2,41.6"
+          Size="163,41.5"
           Id="Package\Charger Dim_Etat"
           TopLeft="621.25,270" />
         <NodeLayout
-          Size="176.8,41.6"
+          Size="177,41.5"
           Id="Package\Charger Dim_Gravite"
           TopLeft="758.75,206.25" />
         <NodeLayout
-          Size="180.8,41.6"
+          Size="181,41.5"
           Id="Package\Charger Fait_Incident"
           TopLeft="536.25,358.75" />
         <NodeLayout
-          Size="148,41.6"
+          Size="148,41.5"
           Id="Package\Dim_Categorie"
           TopLeft="209.642857754109,283.911764459214" />
         <NodeLayout
-          Size="120.8,41.6"
+          Size="121,41.5"
           Id="Package\Dim_Site"
           TopLeft="38.2142858648178,255.897058600321" />
         <NodeLayout
-          Size="134.4,41.6"
+          Size="134.5,41.5"
           Id="Package\Dim_Temps"
           TopLeft="207.857143299616,188.117646893931" />
         <NodeLayout
-          Size="155.2,41.6"
+          Size="155,41.5"
           Id="Package\Fait_Satisfaction"
           TopLeft="319.821429079285,392.547058531951" />
         <NodeLayout
-          Size="121.6,41.6"
+          Size="121.5,41.5"
           Id="Package\Vider DW"
           TopLeft="83.5714287493303,64.2352940613423" />
         <EdgeLayout
@@ -2753,6 +2828,120 @@ INNER JOIN dbo.ods_Equipement EQ
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="120.5,42"
+          Id="Package\Log start"
+          TopLeft="228.571428571429,27.8571428571429" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="228.571428571429,48.8571428571429">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-23.4999998220983,36.1281512041994"
+              Start="0,0"
+              End="-15.9999998220983,36.1281512041994">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-7.74999991104913,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-7.74999991104913,0"
+                    Point2="-11.7499999110491,0"
+                    Point3="-11.7499999110491,4" />
+                  <mssgle:LineSegment
+                    End="-11.7499999110491,32.1281512041994" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-11.7499999110491,32.1281512041994"
+                    Point2="-11.7499999110491,36.1281512041994"
+                    Point3="-15.7499999110491,36.1281512041994" />
+                  <mssgle:LineSegment
+                    End="-15.9999998220983,36.1281512041994" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="124,42"
+          Id="Package\Log steps"
+          TopLeft="785,396.428571428571" />
+        <NodeLayout
+          Size="117,42"
+          Id="Package\Log end"
+          TopLeft="1028.57142857143,306.428571428571" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="717.25,379.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="67.7500000000001,37.9285714285714"
+              Start="0,0"
+              End="60.2500000000001,37.9285714285714">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="29.8750000000001,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="29.8750000000001,0"
+                    Point2="33.8750000000001,0"
+                    Point3="33.8750000000001,4" />
+                  <mssgle:LineSegment
+                    End="33.8750000000001,33.9285714285714" />
+                  <mssgle:CubicBezierSegment
+                    Point1="33.8750000000001,33.9285714285714"
+                    Point2="33.8750000000001,37.9285714285714"
+                    Point3="37.8750000000001,37.9285714285714" />
+                  <mssgle:LineSegment
+                    End="60.2500000000001,37.9285714285714" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="847,396.428571428571">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="240.071428571429,-48"
+              Start="0,0"
+              End="240.071428571429,-40.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-20" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-20"
+                    Point2="0,-24"
+                    Point3="4,-24" />
+                  <mssgle:LineSegment
+                    End="236.071428571429,-24" />
+                  <mssgle:CubicBezierSegment
+                    Point1="236.071428571429,-24"
+                    Point2="240.071428571429,-24"
+                    Point3="240.071428571429,-28" />
+                  <mssgle:LineSegment
+                    End="240.071428571429,-40.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -2911,7 +3100,7 @@ INNER JOIN dbo.ods_Equipement EQ
     design-time-name="Package\Dim_Temps">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="149.6,41.6"
           Id="Package\Dim_Temps\Source OLE DB"
@@ -2951,7 +3140,9 @@ INNER JOIN dbo.ods_Equipement EQ
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
