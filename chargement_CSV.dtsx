@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="chargement_CSV"
   DTS:PackageType="5"
-  DTS:VersionBuild="39"
-  DTS:VersionGUID="{B0321CDA-E6BA-4E2C-AD88-47BA07C6D02E}">
+  DTS:VersionBuild="41"
+  DTS:VersionGUID="{ED462B5C-CE32-4893-AB0E-010A3FD98E6A}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -39,7 +39,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="﻿Ref_Enquete"
-              DTS:DTSID="{8DD50C2B-3C69-4A08-9484-AF2ED28AF594}"
+              DTS:DTSID="{94B594CF-A056-4994-B1F5-6E4E18E1BC4A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Ref_Ticket"
-              DTS:DTSID="{C3C0B9D3-3EF5-438A-8E39-19EAF788E09B}"
+              DTS:DTSID="{B6C66227-E810-4C1C-851B-FF5D8FD88EBA}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -57,7 +57,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Date_Enquete"
-              DTS:DTSID="{9F87CEDC-31A4-4D37-86B3-269E4BE5211D}"
+              DTS:DTSID="{7FB26B7A-AF13-4229-84AC-F5688345B2F2}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -66,7 +66,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Canal"
-              DTS:DTSID="{BF48EF8F-69B3-429B-A1D2-A6F8FAFFF396}"
+              DTS:DTSID="{8699D596-4F89-4BAC-A56E-17BC73C739D8}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -75,7 +75,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Note_Satisfaction"
-              DTS:DTSID="{E8AFDB81-52E2-41C3-8BAB-8A70A6DED22B}"
+              DTS:DTSID="{7502F0BA-E0D4-426D-B544-BF967DD9DFBB}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -84,7 +84,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Delai_Rappel_Min"
-              DTS:DTSID="{458C916C-EF8F-4E05-8624-91F59B7B73CC}"
+              DTS:DTSID="{2CF99A62-48B8-4EE6-A9F3-FDD4FC37A87B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -93,7 +93,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Commentaire"
-              DTS:DTSID="{F6ED8D59-5E66-4EFE-ABA5-49613DB083EA}"
+              DTS:DTSID="{5A44E73A-9025-41BD-827A-3C5354639064}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -102,7 +102,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="Statut_Enquete"
-              DTS:DTSID="{1AFBE653-CB2F-4D11-9796-3389ABCD377E}"
+              DTS:DTSID="{6C2DD94E-050E-41C4-985B-ADCB527F8AB3}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -312,10 +312,6 @@
                       dataType="wstr"
                       length="260"
                       name="NomFichier" />
-                    <externalMetadataColumn
-                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DateChargement]"
-                      dataType="dbTimeStamp2"
-                      name="DateChargement" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -902,10 +898,6 @@
                       dataType="wstr"
                       length="260"
                       name="NomFichier" />
-                    <externalMetadataColumn
-                      refId="Package\Staging vers ODS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DateChargement]"
-                      dataType="dbTimeStamp2"
-                      name="DateChargement" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -1679,7 +1671,7 @@ where [refTable].[Ref_Ticket_Recherche] = ?</property>
                 <property
                   dataType="System.String"
                   description="Indique si les métadonnées sont à référencer en format XML."
-                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Ref_Ticket_Recherche" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Ref_Ticket_ODS" dataType="DT_STR" length="7" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="date_cloture" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Ref_Ticket_Recherche" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Ref_Ticket_ODS" dataType="DT_STR" length="7" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="date_cloture" dataType="DT_DBTIMESTAMP2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
                 <property
                   containsID="true"
                   dataType="System.String"
@@ -1754,7 +1746,7 @@ where [refTable].[Ref_Ticket_Recherche] = ?</property>
                     </outputColumn>
                     <outputColumn
                       refId="Package\Staging vers ODS\Recherche Ticket.Outputs[Sortie de recherche avec correspondance].Columns[date_cloture]"
-                      dataType="dbDate"
+                      dataType="dbTimeStamp2"
                       errorOrTruncationOperation="Copie de colonnes"
                       lineageId="Package\Staging vers ODS\Recherche Ticket.Outputs[Sortie de recherche avec correspondance].Columns[date_cloture]"
                       name="date_cloture"
@@ -3885,7 +3877,7 @@ where [refTable].[Ref_Ticket_Recherche] = ?</property>
     design-time-name="Package\Fichier vers staging">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="180,42.4"
           Id="Package\Fichier vers staging\Source du fichier plat"
@@ -3917,9 +3909,7 @@ where [refTable].[Ref_Ticket_Recherche] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -3953,9 +3943,7 @@ where [refTable].[Ref_Ticket_Recherche] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -4417,15 +4405,25 @@ where [refTable].[Ref_Ticket_Recherche] = ?</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Staging vers ODS\Source OLE DB">
+    design-time-name="Package\Staging vers ODS\Recherche Ticket">
     <Properties>
       <Property>
-        <Name>DataSourceViewID</Name>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q2:string">Table</Value>
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -4453,25 +4451,15 @@ where [refTable].[Ref_Ticket_Recherche] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Staging vers ODS\Recherche Ticket">
+    design-time-name="Package\Staging vers ODS\Source OLE DB">
     <Properties>
       <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:string">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
+        <Name>DataSourceViewID</Name>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:string">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
