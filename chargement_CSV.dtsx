@@ -421,10 +421,6 @@
                       dataType="wstr"
                       length="260"
                       name="NomFichier" />
-                    <externalMetadataColumn
-                      refId="Package\Fichier vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DateChargement]"
-                      dataType="dbTimeStamp2"
-                      name="DateChargement" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -1045,10 +1041,6 @@
                       dataType="wstr"
                       length="260"
                       name="NomFichier" />
-                    <externalMetadataColumn
-                      refId="Package\Staging vers ODS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DateChargement]"
-                      dataType="dbTimeStamp2"
-                      name="DateChargement" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
