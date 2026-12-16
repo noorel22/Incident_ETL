@@ -11,8 +11,13 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="chargement_OLTP"
   DTS:PackageType="5"
+<<<<<<< HEAD
   DTS:VersionBuild="15"
   DTS:VersionGUID="{BAE532FE-E6C4-4EBB-9109-4A5CA05407B4}">
+=======
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{0D9E4814-B5D5-488F-AD22-6D64404D7738}">
+>>>>>>> origin/master
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -964,6 +969,40 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
+      DTS:refId="Package\log end"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{C1DCD843-A551-46EA-A20A-E01BBBE8983D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="log end"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{57DE23B9-E47D-4B6F-8244-9127BE1AA7F1}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Auto_Log 'S1_WILAYA',     'Incidents_OLTP.dbo.Wilaya',           'dbo.ods_Wilaya'&#xA;EXEC etl.usp_Auto_Log 'S1_COMMUNE',    'Incidents_OLTP.dbo.Commune',          'dbo.ods_Commune'&#xA;EXEC etl.usp_Auto_Log 'S1_SITE',       'Incidents_OLTP.dbo.Site',             'dbo.ods_Site'&#xA;EXEC etl.usp_Auto_Log 'S1_CATEGORIE',  'Incidents_OLTP.dbo.Categorie_Panne',  'dbo.ods_Categorie_Panne'&#xA;EXEC etl.usp_Auto_Log 'S1_EQUIPEMENT', 'Incidents_OLTP.dbo.Equipement',       'dbo.ods_Equipement'&#xA;EXEC etl.usp_Auto_Log 'S1_TICKET',     'Incidents_OLTP.dbo.Ticket_Incident',  'dbo.ods_Ticket_Incident'&#xA;EXEC etl.usp_Auto_End" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\log start"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{7128DAAC-5DF0-47EC-BC98-3665A86DF9A2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="log start"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{57DE23B9-E47D-4B6F-8244-9127BE1AA7F1}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Auto_Start 'chargement_OLTP_vers_ODS'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
       DTS:refId="Package\Site_ODS"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
@@ -1442,13 +1481,13 @@
                       lineageId="Package\Ticket_ODS\OLTP_Ticket.Outputs[OLE DB Source Output].Columns[id_categorie]" />
                     <inputColumn
                       refId="Package\Ticket_ODS\ODS_ticket.Inputs[OLE DB Destination Input].Columns[date_detection]"
-                      cachedDataType="dbDate"
+                      cachedDataType="dbTimeStamp2"
                       cachedName="date_detection"
                       externalMetadataColumnId="Package\Ticket_ODS\ODS_ticket.Inputs[OLE DB Destination Input].ExternalColumns[date_detection]"
                       lineageId="Package\Ticket_ODS\OLTP_Ticket.Outputs[OLE DB Source Output].Columns[date_detection]" />
                     <inputColumn
                       refId="Package\Ticket_ODS\ODS_ticket.Inputs[OLE DB Destination Input].Columns[date_cloture]"
-                      cachedDataType="dbDate"
+                      cachedDataType="dbTimeStamp2"
                       cachedName="date_cloture"
                       externalMetadataColumnId="Package\Ticket_ODS\ODS_ticket.Inputs[OLE DB Destination Input].ExternalColumns[date_cloture]"
                       lineageId="Package\Ticket_ODS\OLTP_Ticket.Outputs[OLE DB Source Output].Columns[date_cloture]" />
@@ -1625,7 +1664,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Ticket_ODS\OLTP_Ticket.Outputs[OLE DB Source Output].Columns[date_detection]"
-                      dataType="dbDate"
+                      dataType="dbTimeStamp2"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Ticket_ODS\OLTP_Ticket.Outputs[OLE DB Source Output].ExternalColumns[date_detection]"
@@ -1634,7 +1673,7 @@
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\Ticket_ODS\OLTP_Ticket.Outputs[OLE DB Source Output].Columns[date_cloture]"
-                      dataType="dbDate"
+                      dataType="dbTimeStamp2"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Ticket_ODS\OLTP_Ticket.Outputs[OLE DB Source Output].ExternalColumns[date_cloture]"
@@ -2120,6 +2159,22 @@
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 5"
       DTS:To="Package\Ticket_ODS" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{A5CBCD4D-EB98-4B66-9C04-6405CB9A3BD5}"
+      DTS:From="Package\log start"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\Vider les tables" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 7]"
+      DTS:CreationName=""
+      DTS:DTSID="{5AD1EB64-C146-405C-B603-E802680B6988}"
+      DTS:From="Package\Ticket_ODS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 7"
+      DTS:To="Package\log end" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
@@ -2132,49 +2187,57 @@
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="184.8,41.6"
           Id="Package\Categorie_panne_ODS"
-          TopLeft="594.5,337" />
+          TopLeft="660,348.5" />
         <NodeLayout
           Size="152.8,41.6"
           Id="Package\Commune_ODS"
-          TopLeft="608,47" />
+          TopLeft="689.5,48" />
         <NodeLayout
           Size="161.6,41.6"
           Id="Package\Equipement_ODS"
-          TopLeft="326,335.5" />
+          TopLeft="352.5,358.5" />
+        <NodeLayout
+          Size="114,42"
+          Id="Package\log end"
+          TopLeft="29,351.5" />
+        <NodeLayout
+          Size="118,42"
+          Id="Package\log start"
+          TopLeft="76,49.5" />
         <NodeLayout
           Size="123.2,41.6"
           Id="Package\Site_ODS"
-          TopLeft="629.5,185.5" />
+          TopLeft="713.5,203" />
         <NodeLayout
           Size="133.6,41.6"
           Id="Package\Ticket_ODS"
-          TopLeft="72,342" />
+          TopLeft="173,354.5" />
         <NodeLayout
           Size="150.4,41.6"
           Id="Package\Vider les tables"
-          TopLeft="100.5,55" />
+          TopLeft="263.5,43.5" />
         <NodeLayout
           Size="136.8,41.6"
           Id="Package\Wilaya_ODS"
-          TopLeft="353,51" />
+          TopLeft="484,42.5" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="251,74">
+          TopLeft="414,64">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="102,0"
+              EndConnector="70,0"
               Start="0,0"
-              End="94.5,0">
+              End="62.5,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="94.5,0" />
+                    End="62.5,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2185,18 +2248,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="489.5,70">
+          TopLeft="620.5,66.25">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="118.5,0"
+              EndConnector="69,0"
               Start="0,0"
-              End="111,0">
+              End="61.5,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="111,0" />
+                    End="61.5,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2207,18 +2270,30 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="687.75,89">
+          TopLeft="766,90">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,96.5"
+              EndConnector="9,113"
               Start="0,0"
-              End="0,89">
+              End="9,105.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,89" />
+                    End="0,52.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,52.5"
+                    Point2="0,56.5"
+                    Point3="4,56.5" />
+                  <mssgle:LineSegment
+                    End="5,56.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5,56.5"
+                    Point2="9,56.5"
+                    Point3="9,60.5" />
+                  <mssgle:LineSegment
+                    End="9,105.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2229,18 +2304,30 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
-          TopLeft="689,227.5">
+          TopLeft="775,245">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,109.5"
+              EndConnector="-22.5,103.5"
               Start="0,0"
-              End="0,102">
+              End="-22.5,96">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,102" />
+                    End="0,47.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,47.75"
+                    Point2="0,51.75"
+                    Point3="-4,51.75" />
+                  <mssgle:LineSegment
+                    End="-18.5,51.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-18.5,51.75"
+                    Point2="-22.5,51.75"
+                    Point3="-22.5,55.75" />
+                  <mssgle:LineSegment
+                    End="-22.5,96" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2251,18 +2338,30 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="594.5,357.25">
+          TopLeft="660,369.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-107,0"
+              EndConnector="-146,10"
               Start="0,0"
-              End="-99.5,0">
+              End="-138.5,10">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="-99.5,0" />
+                    End="-69,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-69,0"
+                    Point2="-73,0"
+                    Point3="-73,4" />
+                  <mssgle:LineSegment
+                    End="-73,6" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-73,6"
+                    Point2="-73,10"
+                    Point3="-77,10" />
+                  <mssgle:LineSegment
+                    End="-138.5,10" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2273,18 +2372,62 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 5]"
-          TopLeft="326,359.75">
+          TopLeft="352.5,377.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-120.5,0"
+              EndConnector="-46,0"
               Start="0,0"
-              End="-113,0">
+              End="-38.5,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="-113,0" />
+                    End="-38.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="194,67.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="69.5,0"
+              Start="0,0"
+              End="62,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="62,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 7]"
+          TopLeft="173,374">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-30,0"
+              Start="0,0"
+              End="-22.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-22.5,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2688,7 +2831,7 @@
     design-time-name="Package\Wilaya_ODS">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="139.2,41.6"
           Id="Package\Wilaya_ODS\OLTP_wilaya"
@@ -2716,7 +2859,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
