@@ -1,13 +1,14 @@
-# SQL scripts: Projet BI 02 (incident management)
+# Scripts SQL : Projet BI 02 (gestion des incidents)
 
-Run these in SSMS (open each file, press F5), in this order:
+Exécutez ces scripts dans SSMS (ouvrez chaque fichier, puis appuyez sur F5), dans l'ordre suivant :
 
-1. 1_OLTP.sql              creates and fills Incidents_OLTP
-2. 2_Incidents_ODS.sql     creates Incidents_ODS (empty tables). WARNING: drops the database if it exists
-3. 3_ETL_Log_Setup.sql     creates the etl log tables
-4. 4_ETL_Log_Simple.sql    creates the log commands used by SSIS
+1. 1_OLTP.sql              crée et remplit la base Incidents_OLTP
+2. 2_Incidents_ODS.sql     crée la base Incidents_ODS (tables vides). ATTENTION : supprime la base si elle existe déjà
+3. implementer_DW.sql      crée le Data Warehouse Incidents_DW (tables vides)
+4. 3_ETL_Log_Setup.sql     crée les tables de journalisation ETL
+5. 4_ETL_Log_Simple.sql    crée les commandes de journalisation utilisées par SSIS
 
-Then open the SSIS project (Incident_ETL) and run the packages.
+Ouvrez ensuite le projet SSIS (Incident_ETL) et exécutez les packages.
 
-Each package starts with:  EXEC etl.usp_Auto_Start 'Package_Name'
-and ends with:             EXEC etl.usp_Auto_End
+Chaque package commence par :  EXEC etl.usp_Auto_Start 'Nom_du_Package'
+et se termine par :            EXEC etl.usp_Auto_End
