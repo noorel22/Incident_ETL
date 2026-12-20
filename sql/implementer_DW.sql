@@ -10,13 +10,13 @@
 -- ***** Création de la base de données Incidents_DW ******
 USE master;
 GO
-IF DB_ID('Incidents_DW') IS NOT NULL
+IF DB_ID('Incidents_DW') IS NOT NULL -- on vérifie si la base de donnée existe
 BEGIN
     ALTER DATABASE Incidents_DW SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-    DROP DATABASE Incidents_DW;
+    DROP DATABASE Incidents_DW; -- on supprime la base de données si elle existe déja 
 END
 GO
-CREATE DATABASE Incidents_DW;
+CREATE DATABASE Incidents_DW; -- on crée la base de données 
 GO
 USE Incidents_DW;
 GO
