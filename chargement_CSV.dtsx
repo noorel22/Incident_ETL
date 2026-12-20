@@ -11,8 +11,8 @@
   DTS:LocaleID="1036"
   DTS:ObjectName="chargement_CSV"
   DTS:PackageType="5"
-  DTS:VersionBuild="55"
-  DTS:VersionGUID="{6349E936-9CC8-46CA-9056-B0E911566B3F}">
+  DTS:VersionBuild="57"
+  DTS:VersionGUID="{09D2A7D3-7112-4966-8138-4B375D85D2A4}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -826,7 +826,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{57DE23B9-E47D-4B6F-8244-9127BE1AA7F1}"
-          SQLTask:SqlStatementSource="EXEC etl.usp_Auto_Log 'S2_CSV_VERS_STAGING', NULL,                            'dbo.stg_Enquetes_Satisfaction';&#xA;EXEC etl.usp_Auto_Log 'S3_NETTOYAGE_CSV',    'dbo.stg_Enquetes_Satisfaction', 'dbo.ods_Enquete';&#xA;EXEC etl.usp_Auto_End;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="EXEC etl.usp_Auto_Log 'S2_CSV_VERS_STAGING', 'enquetes_satisfaction_externes', 'dbo.stg_Enquetes_Satisfaction';&#xA;EXEC etl.usp_Auto_Log 'S3_NETTOYAGE_CSV',    'dbo.stg_Enquetes_Satisfaction', 'dbo.ods_Enquete';&#xA;EXEC etl.usp_Auto_End;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
